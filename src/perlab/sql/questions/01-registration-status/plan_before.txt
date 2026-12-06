@@ -1,0 +1,35 @@
+Execuções: 7.148 ms | 7.256 ms | 6.990 ms
+Mediana: 7.148 ms
+Plano abaixo: 3 execução
+
+Sort  (cost=2302524.72..2302524.73 rows=5 width=75) (actual time=6988.658..6990.400 rows=5.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=16020 read=1820685
+  ->  WindowAgg  (cost=2302524.24..2302524.66 rows=5 width=75) (actual time=6988.651..6990.393 rows=5.00 loops=1)
+        Window: w1 AS ()
+        Storage: Memory  Maximum Storage: 17kB
+        Buffers: shared hit=16020 read=1820685
+        ->  Finalize GroupAggregate  (cost=2302522.98..2302524.49 rows=5 width=11) (actual time=6988.634..6990.376 rows=5.00 loops=1)
+              Group Key: situacao_cadastral
+              Buffers: shared hit=16020 read=1820685
+              ->  Gather Merge  (cost=2302522.98..2302524.38 rows=12 width=11) (actual time=6988.627..6990.369 rows=15.00 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=16020 read=1820685
+                    ->  Sort  (cost=2301522.96..2301522.97 rows=5 width=11) (actual time=6984.167..6984.168 rows=5.00 loops=3)
+                          Sort Key: situacao_cadastral
+                          Sort Method: quicksort  Memory: 25kB
+                          Buffers: shared hit=16020 read=1820685
+                          Worker 0:  Sort Method: quicksort  Memory: 25kB
+                          Worker 1:  Sort Method: quicksort  Memory: 25kB
+                          ->  Partial HashAggregate  (cost=2301522.85..2301522.90 rows=5 width=11) (actual time=6984.117..6984.118 rows=5.00 loops=3)
+                                Group Key: situacao_cadastral
+                                Batches: 1  Memory Usage: 32kB
+                                Buffers: shared hit=16004 read=1820685
+                                Worker 0:  Batches: 1  Memory Usage: 32kB
+                                Worker 1:  Batches: 1  Memory Usage: 32kB
+                                ->  Parallel Seq Scan on estabelecimentos a  (cost=0.00..2146578.23 rows=30988923 width=3) (actual time=0.236..4341.130 rows=24791139.00 loops=3)
+                                      Buffers: shared hit=16004 read=1820685
+Planning Time: 0.092 ms
+Execution Time: 6990.445 ms

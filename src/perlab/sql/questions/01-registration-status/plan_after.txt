@@ -1,0 +1,70 @@
+Depois do índice, sem VACUUM
+Execuções: 9.526 ms | 8.058 ms | 7.846 ms
+Mediana: 8.058 ms
+Plano abaixo: 3ª execução
+
+
+Sort  (cost=2302524.72..2302524.73 rows=5 width=75) (actual time=7844.278..7845.846 rows=5.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=16004 read=1820701
+  ->  WindowAgg  (cost=2302524.24..2302524.66 rows=5 width=75) (actual time=7844.271..7845.841 rows=5.00 loops=1)
+        Window: w1 AS ()
+        Storage: Memory  Maximum Storage: 17kB
+        Buffers: shared hit=16004 read=1820701
+        ->  Finalize GroupAggregate  (cost=2302522.98..2302524.49 rows=5 width=11) (actual time=7844.254..7845.825 rows=5.00 loops=1)
+              Group Key: situacao_cadastral
+              Buffers: shared hit=16004 read=1820701
+              ->  Gather Merge  (cost=2302522.98..2302524.38 rows=12 width=11) (actual time=7844.247..7845.817 rows=15.00 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=16004 read=1820701
+                    ->  Sort  (cost=2301522.96..2301522.97 rows=5 width=11) (actual time=7841.198..7841.199 rows=5.00 loops=3)
+                          Sort Key: situacao_cadastral
+                          Sort Method: quicksort  Memory: 25kB
+                          Buffers: shared hit=16004 read=1820701
+                          Worker 0:  Sort Method: quicksort  Memory: 25kB
+                          Worker 1:  Sort Method: quicksort  Memory: 25kB
+                          ->  Partial HashAggregate  (cost=2301522.85..2301522.90 rows=5 width=11) (actual time=7841.171..7841.173 rows=5.00 loops=3)
+                                Group Key: situacao_cadastral
+                                Batches: 1  Memory Usage: 32kB
+                                Buffers: shared hit=15988 read=1820701
+                                Worker 0:  Batches: 1  Memory Usage: 32kB
+                                Worker 1:  Batches: 1  Memory Usage: 32kB
+                                ->  Parallel Seq Scan on estabelecimentos a  (cost=0.00..2146578.23 rows=30988923 width=3) (actual time=0.010..5078.819 rows=24791139.00 loops=3)
+                                      Buffers: shared hit=15988 read=1820701
+Planning Time: 0.152 ms
+Execution Time: 7845.952 ms
+
+
+
+
+Depois do índice, com VACUUM
+Execuções: 3.097 ms | 3.057 ms | 3.050 ms
+Mediana: 3.057 ms
+Plano abaixo: 3ª execução
+
+Sort  (cost=1091152.77..1091152.78 rows=5 width=75) (actual time=3045.936..3049.526 rows=5.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=568 read=62606
+  ->  WindowAgg  (cost=873122.20..1091152.71 rows=5 width=75) (actual time=3045.926..3049.518 rows=5.00 loops=1)
+        Window: w1 AS ()
+        Storage: Memory  Maximum Storage: 17kB
+        Buffers: shared hit=568 read=62606
+        ->  Finalize GroupAggregate  (cost=1000.59..1091152.53 rows=5 width=11) (actual time=3045.907..3049.500 rows=5.00 loops=1)
+              Group Key: situacao_cadastral
+              Buffers: shared hit=568 read=62606
+              ->  Gather Merge  (cost=1000.59..1091152.42 rows=12 width=11) (actual time=3045.786..3049.490 rows=12.00 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=568 read=62606
+                    ->  Partial GroupAggregate  (cost=0.57..1090151.02 rows=5 width=11) (actual time=10.652..2030.358 rows=4.00 loops=3)
+                          Group Key: situacao_cadastral
+                          Buffers: shared hit=568 read=62606
+                          ->  Parallel Index Only Scan using idx_situacao_cadastral on estabelecimentos a  (cost=0.57..935206.35 rows=30988923 width=3) (actual time=0.099..929.094 rows=24791139.00 loops=3)
+                                Heap Fetches: 0
+                                Index Searches: 1
+                                Buffers: shared hit=568 read=62606
+Planning Time: 0.182 ms
+Execution Time: 3049.583 ms
