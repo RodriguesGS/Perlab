@@ -1,8 +1,5 @@
 \timing on 
 
-alter table empresas drop constraint if exists empresas_pkey;
-alter table estabelecimentos drop constraint if exists estabelecimentos_pkey;
-
 truncate empresas, estabelecimentos, municipios, cnaes, naturezas, qualificacoes, motivos, paises;
 
 \copy empresas (cnpj_basico, razao_social, natureza_juridica, qualificacao_responsavel, capital_social, porte, ente_federativo) from '/home/gabriel/Documentos/projects/perlab/data/K3241.K03200Y0.D61114.EMPRECSV' with (format csv, delimiter ';', encoding 'LATIN1' )

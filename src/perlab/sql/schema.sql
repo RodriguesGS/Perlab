@@ -1,3 +1,5 @@
+drop table if exists empresas, estabelecimentos, municipios, cnaes, naturezas, qualificacoes, motivos, paises;
+
 create table empresas (
 	cnpj_basico TEXT,
 	razao_social TEXT,
@@ -70,3 +72,6 @@ create table paises (
   codigo TEXT primary key,
   descricao TEXT
 );
+
+
+
