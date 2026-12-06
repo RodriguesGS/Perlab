@@ -41,3 +41,32 @@ create table estabelecimentos (
 	data_situacao_especial TEXT
 );
  
+create table municipios (
+  codigo TEXT primary key,
+  descricao TEXT
+);
+
+create table cnaes (
+  codigo TEXT primary key,
+  descricao TEXT
+);
+
+create table naturezas (
+  codigo TEXT primary key,
+  descricao TEXT
+);
+
+create table qualificacoes (
+  codigo TEXT primary key,
+  descricao TEXT
+);
+
+create table motivos (
+  codigo TEXT primary key,
+  descricao TEXT
+);
+
+create table paises (
+  codigo TEXT primary key,
+  descricao TEXT
+);

@@ -1,6 +1,9 @@
 \timing on 
 
-truncate empresas, estabelecimentos;
+alter table empresas drop constraint if exists empresas_pkey;
+alter table estabelecimentos drop constraint if exists estabelecimentos_pkey;
+
+truncate empresas, estabelecimentos, municipios, cnaes, naturezas, qualificacoes, motivos, paises;
 
 \copy empresas (cnpj_basico, razao_social, natureza_juridica, qualificacao_responsavel, capital_social, porte, ente_federativo) from '/home/gabriel/Documentos/projects/perlab/data/K3241.K03200Y0.D61114.EMPRECSV' with (format csv, delimiter ';', encoding 'LATIN1' )
 \copy empresas (cnpj_basico, razao_social, natureza_juridica, qualificacao_responsavel, capital_social, porte, ente_federativo) from '/home/gabriel/Documentos/projects/perlab/data/K3241.K03200Y1.D61114.EMPRECSV' with (format csv, delimiter ';', encoding 'LATIN1' )
@@ -26,5 +29,11 @@ truncate empresas, estabelecimentos;
 \copy estabelecimentos (cnpj_basico, cnpj_ordem, cnpj_dv, identificador_matriz_filial, nome_fantasia, situacao_cadastral, data_situacao_cadastral, motivo_situacao_cadastral, cidade_exterior, pais, data_inicio, cnae_principal, cnae_secundario, tipo_logradouro, logradouro, numero, complemento, bairro, cep, uf, municipio, ddd_1, telefone_1, ddd_2, telefone_2, ddd_fax, fax, correio_eletronico, situacao_especial, data_situacao_especial) from '/home/gabriel/Documentos/projects/perlab/data/K3241.K03200Y8.D61114.ESTABELE' with (format csv, delimiter ';', encoding 'LATIN1' )
 \copy estabelecimentos (cnpj_basico, cnpj_ordem, cnpj_dv, identificador_matriz_filial, nome_fantasia, situacao_cadastral, data_situacao_cadastral, motivo_situacao_cadastral, cidade_exterior, pais, data_inicio, cnae_principal, cnae_secundario, tipo_logradouro, logradouro, numero, complemento, bairro, cep, uf, municipio, ddd_1, telefone_1, ddd_2, telefone_2, ddd_fax, fax, correio_eletronico, situacao_especial, data_situacao_especial) from '/home/gabriel/Documentos/projects/perlab/data/K3241.K03200Y9.D61114.ESTABELE' with (format csv, delimiter ';', encoding 'LATIN1' )
 
+\copy municipios (codigo, descricao) from '/home/gabriel/Documentos/projects/perlab/data/F.K03200$Z.D61114.MUNICCSV' with (format csv, delimiter ';', encoding 'LATIN1' )
+\copy cnaes (codigo, descricao) from '/home/gabriel/Documentos/projects/perlab/data/F.K03200$Z.D61114.CNAECSV' with (format csv, delimiter ';', encoding 'LATIN1' )
+\copy naturezas (codigo, descricao) from '/home/gabriel/Documentos/projects/perlab/data/F.K03200$Z.D61114.NATJUCSV' with (format csv, delimiter ';', encoding 'LATIN1' )
+\copy qualificacoes (codigo, descricao) from '/home/gabriel/Documentos/projects/perlab/data/F.K03200$Z.D61114.QUALSCSV' with (format csv, delimiter ';', encoding 'LATIN1' )
+\copy motivos (codigo, descricao) from '/home/gabriel/Documentos/projects/perlab/data/F.K03200$Z.D61114.MOTICSV' with (format csv, delimiter ';', encoding 'LATIN1' )
+\copy paises (codigo, descricao) from '/home/gabriel/Documentos/projects/perlab/data/F.K03200$Z.D61114.PAISCSV' with (format csv, delimiter ';', encoding 'LATIN1' )
 
 analyze;
