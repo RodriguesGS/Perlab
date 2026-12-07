@@ -1,6 +1,6 @@
 Execuções: 7.148 ms | 7.256 ms | 6.990 ms
 Mediana: 7.148 ms
-Plano abaixo: 3 execução
+Plano abaixo: 3ª execução
 
 Sort  (cost=2302524.72..2302524.73 rows=5 width=75) (actual time=6988.658..6990.400 rows=5.00 loops=1)
   Sort Key: (count(*)) DESC

@@ -1,0 +1,77 @@
+Curitiba, com índice
+Execuções: 84.783 ms | 49.121 ms | 58.511 ms
+Mediana: 58.511 ms
+Obs.: medido antes da regra de aquecimento
+Plano abaixo: 3ª execução
+
+Sort  (cost=110830.67..110843.48 rows=5125 width=94) (actual time=58424.001..58498.594 rows=484075.00 loops=1)
+  Sort Key: b.razao_social
+  Sort Method: external merge  Disk: 58464kB
+  Buffers: shared hit=1509118 read=1714315, temp read=14610 written=14628
+  ->  Nested Loop  (cost=220.59..110514.88 rows=5125 width=94) (actual time=75.527..57393.346 rows=484075.00 loops=1)
+        Buffers: shared hit=1509118 read=1714315
+        ->  Nested Loop  (cost=220.02..73844.94 rows=5125 width=66) (actual time=75.491..10784.010 rows=484075.00 loops=1)
+              Buffers: shared hit=10 read=803048
+              ->  Seq Scan on municipios c  (cost=0.00..103.65 rows=1 width=5) (actual time=1.005..1.063 rows=1.00 loops=1)
+                    Filter: (descricao = 'CURITIBA'::text)
+                    Rows Removed by Filter: 5571
+                    Buffers: shared hit=8 read=26
+              ->  Bitmap Heap Scan on estabelecimentos a  (cost=220.02..73664.73 rows=7656 width=71) (actual time=74.484..10642.476 rows=484075.00 loops=1)
+                    Recheck Cond: (municipio = c.codigo)
+                    Rows Removed by Index Recheck: 29529689
+                    Filter: (situacao_cadastral = '02'::text)
+                    Rows Removed by Filter: 681802
+                    Heap Blocks: exact=41318 lossy=760720
+                    Buffers: shared hit=2 read=803022
+                    ->  Bitmap Index Scan on idx_municipio  (cost=0.00..218.11 rows=19939 width=0) (actual time=68.021..68.021 rows=1165877.00 loops=1)
+                          Index Cond: (municipio = c.codigo)
+                          Index Searches: 1
+                          Buffers: shared hit=2 read=984
+        ->  Index Scan using empresas_pkey on empresas b  (cost=0.57..7.15 rows=1 width=44) (actual time=0.095..0.095 rows=1.00 loops=484075)
+              Index Cond: (cnpj_basico = a.cnpj_basico)
+              Index Searches: 484075
+              Buffers: shared hit=1509108 read=911267
+Planning:
+  Buffers: shared hit=9 read=27
+Planning Time: 4.675 ms
+Execution Time: 58510.685 ms
+
+
+
+
+Maringá, com índice
+Execuções: 2.825 ms | 2.928 ms | 2.295 ms (após 1 execução de aquecimento)
+Mediana: 2.825 ms
+Plano abaixo: 3ª execução
+
+Sort  (cost=110830.67..110843.48 rows=5125 width=94) (actual time=2262.678..2292.244 rows=110032.00 loops=1)
+  Sort Key: b.razao_social
+  Sort Method: external merge  Disk: 12336kB
+  Buffers: shared hit=331424 read=443424, temp read=1542 written=1545
+  ->  Nested Loop  (cost=220.59..110514.88 rows=5125 width=94) (actual time=30.755..2149.149 rows=110032.00 loops=1)
+        Buffers: shared hit=331424 read=443424
+        ->  Nested Loop  (cost=220.02..73844.94 rows=5125 width=66) (actual time=30.721..1056.531 rows=110032.00 loops=1)
+              Buffers: shared hit=10 read=224678
+              ->  Seq Scan on municipios c  (cost=0.00..103.65 rows=1 width=5) (actual time=0.326..0.360 rows=1.00 loops=1)
+                    Filter: (descricao = 'MARINGA'::text)
+                    Rows Removed by Filter: 5571
+                    Buffers: shared hit=8 read=26
+              ->  Bitmap Heap Scan on estabelecimentos a  (cost=220.02..73664.73 rows=7656 width=71) (actual time=30.393..1044.738 rows=110032.00 loops=1)
+                    Recheck Cond: (municipio = c.codigo)
+                    Rows Removed by Index Recheck: 6680614
+                    Filter: (situacao_cadastral = '02'::text)
+                    Rows Removed by Filter: 140171
+                    Heap Blocks: exact=54347 lossy=170092
+                    Buffers: shared hit=2 read=224652
+                    ->  Bitmap Index Scan on idx_municipio  (cost=0.00..218.11 rows=19939 width=0) (actual time=22.442..22.442 rows=250203.00 loops=1)
+                          Index Cond: (municipio = c.codigo)
+                          Index Searches: 1
+                          Buffers: shared hit=2 read=213
+        ->  Index Scan using empresas_pkey on empresas b  (cost=0.57..7.15 rows=1 width=44) (actual time=0.009..0.009 rows=1.00 loops=110032)
+              Index Cond: (cnpj_basico = a.cnpj_basico)
+              Index Searches: 110032
+              Buffers: shared hit=331414 read=218746
+Planning:
+  Buffers: shared hit=12 read=24
+Planning Time: 0.568 ms
+Execution Time: 2295.027 ms

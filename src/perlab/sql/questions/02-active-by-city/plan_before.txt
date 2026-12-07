@@ -1,0 +1,82 @@
+Curitiba, sem índice
+Execuções: 51.863 ms | 45.067 ms | 42.133 ms
+Mediana: 45.067 ms
+Plano abaixo: 3ª execução
+
+Gather Merge  (cost=2271806.34..2272403.11 rows=5124 width=94) (actual time=41915.749..42121.832 rows=484075.00 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=1517375 read=2739809, temp read=7313 written=7331
+  ->  Sort  (cost=2270806.31..2270811.65 rows=2135 width=94) (actual time=41906.367..41973.209 rows=161358.33 loops=3)
+        Sort Key: b.razao_social
+        Sort Method: external merge  Disk: 19400kB
+        Buffers: shared hit=1517375 read=2739809, temp read=7313 written=7331
+        Worker 0:  Sort Method: external merge  Disk: 19432kB
+        Worker 1:  Sort Method: external merge  Disk: 19672kB
+        ->  Nested Loop  (cost=104.23..2270688.25 rows=2135 width=94) (actual time=1.078..41589.709 rows=161358.33 loops=3)
+              Buffers: shared hit=1517360 read=2739808
+              ->  Hash Join  (cost=103.66..2255412.08 rows=2135 width=66) (actual time=0.644..7002.830 rows=161358.33 loops=3)
+                    Hash Cond: (a.municipio = c.codigo)
+                    Buffers: shared hit=68 read=1836723
+                    ->  Parallel Seq Scan on estabelecimentos a  (cost=0.00..2224050.54 rows=11898713 width=71) (actual time=0.126..4983.209 rows=9551459.33 loops=3)
+                          Filter: (situacao_cadastral = '02'::text)
+                          Rows Removed by Filter: 15239680
+                          Buffers: shared read=1836689
+                    ->  Hash  (cost=103.65..103.65 rows=1 width=5) (actual time=0.442..0.442 rows=1.00 loops=3)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=68 read=34
+                          ->  Seq Scan on municipios c  (cost=0.00..103.65 rows=1 width=5) (actual time=0.395..0.438 rows=1.00 loops=3)
+                                Filter: (descricao = 'CURITIBA'::text)
+                                Rows Removed by Filter: 5571
+                                Buffers: shared hit=68 read=34
+              ->  Index Scan using empresas_pkey on empresas b  (cost=0.57..7.15 rows=1 width=44) (actual time=0.212..0.212 rows=1.00 loops=484075)
+                    Index Cond: (cnpj_basico = a.cnpj_basico)
+                    Index Searches: 484075
+                    Buffers: shared hit=1517292 read=903085
+Planning:
+  Buffers: shared hit=11 read=15
+Planning Time: 3.673 ms
+Execution Time: 42132.922 ms
+
+
+
+
+Maringá, sem índice
+Execuções: 19.070 ms | 19.021 ms | 18.346 ms
+Mediana: 19.021 ms
+Plano abaixo: 3ª execução
+
+Gather Merge  (cost=2271788.33..2272385.10 rows=5124 width=94) (actual time=18305.810..18342.969 rows=110032.00 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=338420 read=2048531, temp read=1542 written=1545
+  ->  Sort  (cost=2270788.30..2270793.64 rows=2135 width=94) (actual time=18301.369..18306.611 rows=36677.33 loops=3)
+        Sort Key: b.razao_social
+        Sort Method: external merge  Disk: 4152kB
+        Buffers: shared hit=338420 read=2048531, temp read=1542 written=1545
+        Worker 0:  Sort Method: external merge  Disk: 4080kB
+        Worker 1:  Sort Method: external merge  Disk: 4104kB
+        ->  Nested Loop  (cost=104.23..2270670.24 rows=2135 width=94) (actual time=1.596..18220.415 rows=36677.33 loops=3)
+              Buffers: shared hit=338405 read=2048530
+              ->  Hash Join  (cost=103.66..2255394.08 rows=2135 width=66) (actual time=1.507..10795.277 rows=36677.33 loops=3)
+                    Hash Cond: (a.municipio = c.codigo)
+                    Buffers: shared hit=68 read=1836705
+                    ->  Parallel Seq Scan on estabelecimentos a  (cost=0.00..2224032.54 rows=11898713 width=71) (actual time=0.036..8957.019 rows=9551459.33 loops=3)
+                          Filter: (situacao_cadastral = '02'::text)
+                          Rows Removed by Filter: 15239680
+                          Buffers: shared read=1836671
+                    ->  Hash  (cost=103.65..103.65 rows=1 width=5) (actual time=0.238..0.238 rows=1.00 loops=3)
+                          Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                          Buffers: shared hit=68 read=34
+                          ->  Seq Scan on municipios c  (cost=0.00..103.65 rows=1 width=5) (actual time=0.198..0.235 rows=1.00 loops=3)
+                                Filter: (descricao = 'MARINGA'::text)
+                                Rows Removed by Filter: 5571
+                                Buffers: shared hit=68 read=34
+              ->  Index Scan using empresas_pkey on empresas b  (cost=0.57..7.15 rows=1 width=44) (actual time=0.200..0.200 rows=1.00 loops=110032)
+                    Index Cond: (cnpj_basico = a.cnpj_basico)
+                    Index Searches: 110032
+                    Buffers: shared hit=338337 read=211825
+Planning:
+  Buffers: shared hit=9 read=17
+Planning Time: 1.487 ms
+Execution Time: 18345.513 ms
