@@ -1,4 +1,4 @@
-Curitiba, sem índice
+Curitiba
 Execuções: 51.863 ms | 45.067 ms | 42.133 ms
 Mediana: 45.067 ms
 Plano abaixo: 3ª execução
@@ -41,7 +41,7 @@ Execution Time: 42132.922 ms
 
 
 
-Maringá, sem índice
+Maringá
 Execuções: 19.070 ms | 19.021 ms | 18.346 ms
 Mediana: 19.021 ms
 Plano abaixo: 3ª execução

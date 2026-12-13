@@ -1,0 +1,42 @@
+Execuções: 9784.023 ms | 9620.774 ms | 9787.162 ms
+Mediana: 9784.023 ms
+Plano abaixo: 3ª execução
+
+
+Nested Loop  (cost=2358398.13..2358468.98 rows=10 width=23) (actual time=9786.801..9786.879 rows=10.00 loops=1)
+  Buffers: shared hit=2020 read=1834697
+  ->  Limit  (cost=2358397.85..2358397.87 rows=10 width=16) (actual time=9786.780..9786.832 rows=10.00 loops=1)
+        Buffers: shared hit=1990 read=1834697
+        ->  Sort  (cost=2358397.85..2358658.95 rows=104440 width=16) (actual time=9786.779..9786.830 rows=10.00 loops=1)
+              Sort Key: (count(*)) DESC
+              Sort Method: top-N heapsort  Memory: 25kB
+              Buffers: shared hit=1990 read=1834697
+              ->  Finalize GroupAggregate  (cost=2324023.60..2356140.94 rows=104440 width=16) (actual time=9782.558..9786.389 rows=5573.00 loops=1)
+                    Group Key: a.municipio, a.uf
+                    Buffers: shared hit=1990 read=1834697
+                    ->  Gather Merge  (cost=2324023.60..2353216.62 rows=250656 width=16) (actual time=9782.551..9784.777 rows=16717.00 loops=1)
+                          Workers Planned: 2
+                          Workers Launched: 2
+                          Buffers: shared hit=1990 read=1834697
+                          ->  Sort  (cost=2323023.57..2323284.67 rows=104440 width=16) (actual time=9779.561..9779.721 rows=5572.33 loops=3)
+                                Sort Key: a.municipio, a.uf
+                                Sort Method: quicksort  Memory: 367kB
+                                Buffers: shared hit=1990 read=1834697
+                                Worker 0:  Sort Method: quicksort  Memory: 367kB
+                                Worker 1:  Sort Method: quicksort  Memory: 367kB
+                                ->  Partial HashAggregate  (cost=2313272.89..2314317.29 rows=104440 width=16) (actual time=9775.146..9775.699 rows=5572.33 loops=3)
+                                      Group Key: a.municipio, a.uf
+                                      Batches: 1  Memory Usage: 2329kB
+                                      Buffers: shared hit=1974 read=1834697
+                                      Worker 0:  Batches: 1  Memory Usage: 2329kB
+                                      Worker 1:  Batches: 1  Memory Usage: 2329kB
+                                      ->  Parallel Seq Scan on estabelecimentos a  (cost=0.00..2224032.54 rows=11898713 width=8) (actual time=0.120..7382.054 rows=9551459.33 loops=3)
+                                            Filter: (situacao_cadastral = '02'::text)
+                                            Rows Removed by Filter: 15239680
+                                            Buffers: shared hit=1974 read=1834697
+  ->  Index Scan using municipios_pkey on municipios c  (cost=0.28..7.10 rows=1 width=17) (actual time=0.004..0.004 rows=1.00 loops=10)
+        Index Cond: (codigo = a.municipio)
+        Index Searches: 10
+        Buffers: shared hit=30
+Planning Time: 0.144 ms
+Execution Time: 9787.162 ms

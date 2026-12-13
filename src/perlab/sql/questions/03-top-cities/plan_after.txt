@@ -1,0 +1,68 @@
+Com índice (situacao_cadastral, municipio, uf)
+Execuções: 1346.314 ms | 1353.683 ms | 1346.974 ms
+Mediana: 1346.974 ms
+Tamanho: 504 MB
+Plano abaixo: 3ª execução
+
+
+Nested Loop  (cost=557678.75..557749.59 rows=10 width=23) (actual time=1345.718..1346.938 rows=10.00 loops=1)
+  Buffers: shared hit=330467 read=24703
+  ->  Limit  (cost=557678.46..557678.49 rows=10 width=16) (actual time=1345.137..1346.188 rows=10.00 loops=1)
+        Buffers: shared hit=330454 read=24686
+        ->  Sort  (cost=557678.46..557939.56 rows=104440 width=16) (actual time=1345.135..1346.185 rows=10.00 loops=1)
+              Sort Key: (count(*)) DESC
+              Sort Method: top-N heapsort  Memory: 25kB
+              Buffers: shared hit=330454 read=24686
+              ->  Finalize GroupAggregate  (cost=1000.59..555421.55 rows=104440 width=16) (actual time=62.157..1345.731 rows=5573.00 loops=1)
+                    Group Key: a.municipio, a.uf
+                    Buffers: shared hit=330454 read=24686
+                    ->  Gather Merge  (cost=1000.59..552497.23 rows=250656 width=16) (actual time=62.052..1344.615 rows=9039.00 loops=1)
+                          Workers Planned: 2
+                          Workers Launched: 2
+                          Buffers: shared hit=330454 read=24686
+                          ->  Partial GroupAggregate  (cost=0.57..522565.29 rows=104440 width=16) (actual time=2.249..896.329 rows=3013.00 loops=3)
+                                Group Key: a.municipio, a.uf
+                                Buffers: shared hit=330454 read=24686
+                                ->  Parallel Index Only Scan using idx_situacao_municipio_uf on estabelecimentos a  (cost=0.57..432280.54 rows=11898713 width=8) (actual time=0.068..414.890 rows=9551459.33 loops=3)
+                                      Index Cond: (situacao_cadastral = '02'::text)
+                                      Heap Fetches: 0
+                                      Index Searches: 1
+                                      Buffers: shared hit=330454 read=24686
+  ->  Index Scan using municipios_pkey on municipios c  (cost=0.28..7.10 rows=1 width=17) (actual time=0.074..0.074 rows=1.00 loops=10)
+        Index Cond: (codigo = a.municipio)
+        Index Searches: 10
+        Buffers: shared hit=13 read=17
+Planning Time: 0.183 ms
+Execution Time: 1346.974 ms
+
+
+Com índice (municipio, situacao_cadastral, uf)
+Execuções: 2678.551  ms | 2565.061 ms | 2588.864 ms
+Mediana: 2588.864 ms
+Tamanho: 504 MB
+Plano abaixo: 3ª execução
+
+
+
+Nested Loop  (cost=806382.95..806453.80 rows=10 width=23) (actual time=2588.783..2588.844 rows=10.00 loops=1)
+  Buffers: shared hit=325020 read=32199
+  ->  Limit  (cost=806382.67..806382.69 rows=10 width=16) (actual time=2588.762..2588.764 rows=10.00 loops=1)
+        Buffers: shared hit=325007 read=32182
+        ->  Sort  (cost=806382.67..806643.77 rows=104440 width=16) (actual time=2588.761..2588.762 rows=10.00 loops=1)
+              Sort Key: (count(*)) DESC
+              Sort Method: top-N heapsort  Memory: 25kB
+              Buffers: shared hit=325007 read=32182
+              ->  GroupAggregate  (cost=0.57..804125.76 rows=104440 width=16) (actual time=0.411..2588.119 rows=5573.00 loops=1)
+                    Group Key: a.municipio, a.uf
+                    Buffers: shared hit=325007 read=32182
+                    ->  Index Only Scan using idx_municipio_situacao_uf on estabelecimentos a  (cost=0.57..588904.52 rows=28556912 width=8) (actual time=0.036..1197.612 rows=28654378.00 loops=1)
+                          Index Cond: (situacao_cadastral = '02'::text)
+                          Heap Fetches: 0
+                          Index Searches: 3503
+                          Buffers: shared hit=325007 read=32182
+  ->  Index Scan using municipios_pkey on municipios c  (cost=0.28..7.10 rows=1 width=17) (actual time=0.007..0.007 rows=1.00 loops=10)
+        Index Cond: (codigo = a.municipio)
+        Index Searches: 10
+        Buffers: shared hit=13 read=17
+Planning Time: 0.122 ms
+Execution Time: 2588.864 ms
