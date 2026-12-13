@@ -1,0 +1,27 @@
+Execuções: 15350.420 ms | 15160.617 ms | 15397.453ms
+Mediana: 15350.420 ms
+Plano abaixo: 3ª execução
+
+
+Finalize GroupAggregate  (cost=2552042.31..2555313.88 rows=5600 width=43) (actual time=13341.016..15389.333 rows=308.00 loops=1)
+  Group Key: uf, (EXTRACT(year FROM data_inicio))
+  Buffers: shared hit=1848 read=1834913, temp read=168254 written=168716
+  ->  Gather Merge  (cost=2552042.31..2555143.08 rows=13440 width=43) (actual time=13340.664..15389.120 rows=924.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=1848 read=1834913, temp read=168254 written=168716
+        ->  Partial GroupAggregate  (cost=2551042.29..2552591.75 rows=5600 width=43) (actual time=11053.523..13246.511 rows=308.00 loops=3)
+              Group Key: uf, (EXTRACT(year FROM data_inicio))
+              Buffers: shared hit=1848 read=1834913, temp read=168254 written=168716
+              ->  Sort  (cost=2551042.29..2551412.15 rows=147946 width=35) (actual time=11053.290..12323.870 rows=12733433.00 loops=3)
+                    Sort Key: uf, (EXTRACT(year FROM data_inicio))
+                    Sort Method: external merge  Disk: 223320kB
+                    Buffers: shared hit=1848 read=1834913, temp read=168254 written=168716
+                    Worker 0:  Sort Method: external merge  Disk: 224776kB
+                    Worker 1:  Sort Method: external merge  Disk: 225024kB
+                    ->  Parallel Seq Scan on estabelecimentos a  (cost=0.00..2534291.64 rows=147946 width=35) (actual time=0.087..6894.641 rows=12733433.00 loops=3)
+                          Filter: ((identificador_matriz_filial = '1'::text) AND (EXTRACT(year FROM data_inicio) >= '2015'::numeric) AND (EXTRACT(year FROM data_inicio) <= '2025'::numeric))
+                          Rows Removed by Filter: 12057706
+                          Buffers: shared hit=1758 read=1834913
+Planning Time: 0.167 ms
+Execution Time: 15397.453 ms

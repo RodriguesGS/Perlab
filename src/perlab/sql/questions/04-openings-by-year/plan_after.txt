@@ -1,0 +1,69 @@
+Teste 1: índice (identificador_matriz_filial, data_inicio, uf), filtro com extract
+Execuções: 4452.907 ms | 4483.388 ms | 4509.689 ms
+Mediana: 4483.388 ms
+Tamanho do índice: 528 MB
+Plano abaixo: 3ª execução
+
+Finalize GroupAggregate  (cost=1385406.44..1387142.55 rows=5600 width=43) (actual time=4506.298..4509.574 rows=308.00 loops=1)
+  Group Key: uf, (EXTRACT(year FROM data_inicio))
+  Buffers: shared hit=5327623 read=63267
+  ->  Gather Merge  (cost=1385406.44..1386971.75 rows=13440 width=43) (actual time=4506.289..4509.456 rows=924.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=5327623 read=63267
+        ->  Sort  (cost=1384406.41..1384420.41 rows=5600 width=43) (actual time=4503.679..4503.688 rows=308.00 loops=3)
+              Sort Key: uf, (EXTRACT(year FROM data_inicio))
+              Sort Method: quicksort  Memory: 34kB
+              Buffers: shared hit=5327623 read=63267
+              Worker 0:  Sort Method: quicksort  Memory: 34kB
+              Worker 1:  Sort Method: quicksort  Memory: 34kB
+              ->  Partial HashAggregate  (cost=1383987.78..1384057.78 rows=5600 width=43) (actual time=4503.442..4503.496 rows=308.00 loops=3)
+                    Group Key: uf, EXTRACT(year FROM data_inicio)
+                    Batches: 1  Memory Usage: 169kB
+                    Buffers: shared hit=5327593 read=63267
+                    Worker 0:  Batches: 1  Memory Usage: 169kB
+                    Worker 1:  Batches: 1  Memory Usage: 169kB
+                    ->  Parallel Index Only Scan using idx_matriz_inicio_uf on estabelecimentos a  (cost=0.57..1382878.19 rows=147946 width=35) (actual time=728.774..3037.654 rows=12733433.00 loops=3)
+                          Index Cond: (identificador_matriz_filial = '1'::text)
+                          Filter: ((EXTRACT(year FROM data_inicio) >= '2015'::numeric) AND (EXTRACT(year FROM data_inicio) <= '2025'::numeric))
+                          Rows Removed by Filter: 10956096
+                          Heap Fetches: 0
+                          Index Searches: 1
+                          Buffers: shared hit=5327593 read=63267
+Planning Time: 0.144 ms
+Execution Time: 4509.689 ms
+
+
+
+
+Teste 2: mesmo índice, filtro direto na coluna
+Execuções: 2646.828 ms | 2677.740 ms | 2639.899 ms
+Mediana: 2646.828  ms
+Plano abaixo: 3ª execução
+
+Finalize GroupAggregate  (cost=2449062.21..2548428.39 rows=320516 width=43) (actual time=2637.690..2639.755 rows=308.00 loops=1)
+  Group Key: uf, (EXTRACT(year FROM data_inicio))
+  Buffers: shared hit=1475866 read=33720
+  ->  Gather Merge  (cost=2449062.21..2538652.66 rows=769238 width=43) (actual time=2637.684..2639.636 rows=924.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=1475866 read=33720
+        ->  Sort  (cost=2448062.19..2448863.48 rows=320516 width=43) (actual time=2635.016..2635.025 rows=308.00 loops=3)
+              Sort Key: uf, (EXTRACT(year FROM data_inicio))
+              Sort Method: quicksort  Memory: 34kB
+              Buffers: shared hit=1475866 read=33720
+              Worker 0:  Sort Method: quicksort  Memory: 34kB
+              Worker 1:  Sort Method: quicksort  Memory: 34kB
+              ->  Partial HashAggregate  (cost=2165295.32..2408887.94 rows=320516 width=43) (actual time=2634.684..2634.843 rows=308.00 loops=3)
+                    Group Key: uf, EXTRACT(year FROM data_inicio)
+                    Planned Partitions: 8  Batches: 1  Memory Usage: 1065kB
+                    Buffers: shared hit=1475836 read=33720
+                    Worker 0:  Batches: 1  Memory Usage: 1065kB
+                    Worker 1:  Batches: 1  Memory Usage: 1065kB
+                    ->  Parallel Index Only Scan using idx_matriz_inicio_uf on estabelecimentos a  (cost=0.57..785278.97 rows=15333515 width=35) (actual time=0.059..1153.868 rows=12733433.00 loops=3)
+                          Index Cond: ((identificador_matriz_filial = '1'::text) AND (data_inicio >= '2015-01-01'::date) AND (data_inicio < '2026-01-01'::date))
+                          Heap Fetches: 0
+                          Index Searches: 1
+                          Buffers: shared hit=1475836 read=33720
+Planning Time: 0.102 ms
+Execution Time: 2639.899 ms
