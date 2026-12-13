@@ -2,7 +2,7 @@ import pandas as pd
 import time 
 from pathlib import Path
 
-ESTABELECIMENTOS = Path(__file__).resolve().parents[3] / "data" / "parquet" / "estabelecimentos"
+PARQUET = Path(__file__).resolve().parents[3] / "data" / "parquet" / "estabelecimentos"
 
 SITUACOES = {
   "01": "Nula",
@@ -15,7 +15,7 @@ SITUACOES = {
 def main():
   
   initial_time = time.perf_counter()
-  df = pd.read_parquet(ESTABELECIMENTOS, columns=["situacao_cadastral"])
+  df = pd.read_parquet(PARQUET, columns=["situacao_cadastral"])
   time_read = time.perf_counter() - initial_time
   
   
